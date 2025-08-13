@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:islamiapp/splachScreen.dart';
+import 'package:islamiapp/splashScreen.dart';
 
 void main() {
   runApp( IslamiAPP());
@@ -12,9 +12,9 @@ class IslamiAPP extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       routes:{
-        Splachscreen.routeName:(_)=>Splachscreen()
+        Splashscreen.routeName:(_)=>Splashscreen()
       } ,
-      initialRoute: Splachscreen.routeName,
+      initialRoute: Splashscreen.routeName,
     );
   }
 }

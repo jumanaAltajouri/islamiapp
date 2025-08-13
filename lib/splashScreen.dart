@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class Splachscreen extends StatelessWidget {
+class Splashscreen extends StatelessWidget {
 static const String routeName='/splachScreen';
 
   @override
