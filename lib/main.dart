@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:islamiapp/app_theme.dart';
 import 'homeSceen.dart';
 
 void main() {
@@ -14,7 +15,9 @@ class IslamiAPP extends StatelessWidget {
       routes:{
         homescreen.routeName:(_)=>homescreen()
       } ,
-      initialRoute: homescreen.routeName,
+     theme: AppTheme.lightTheme,
+     darkTheme: AppTheme.darkTheme,
+     themeMode: ThemeMode.dark,
     );
   }
 }
