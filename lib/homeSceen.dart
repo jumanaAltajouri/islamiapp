@@ -24,11 +24,35 @@ List<Widget> tabs = [
     RadioTab(),
     TimeTab(),
   ];
-
+  List<String>backgrondimageName=[
+      'quraan_background',
+      'ahdths_background',
+      'sbaha_background',
+      'radio_background',
+      'time_background',
+  ];
+ 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: tabs[currentIndex],
+      body: Container(
+        width: double.infinity,
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage(
+              'assets/images/${backgrondimageName[currentIndex]}.png',
+            ),
+            fit: BoxFit.fill,
+          ),
+        ),
+        child: Column(
+          children: [ 
+            Image.asset('assets/images/header.png',
+             height: MediaQuery.sizeOf(context).height*0.15,
+             fit: BoxFit.fitWidth,
+            ),tabs[currentIndex]],
+        ),
+      ),
     bottomNavigationBar: BottomNavigationBar(
        currentIndex: currentIndex,
        onTap: (index){
