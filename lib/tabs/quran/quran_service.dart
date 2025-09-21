@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:islamiapp/tabs/quran/sura.dart';
 
 class QuranService {
@@ -358,4 +359,6 @@ ayatNumber: ayatNumber[index],
  englishNames: englishSuraNames[index],
   num: index +1,
   );
+ static Future<String> loadSurafile(int suraNum)=>
+rootBundle.loadString('assets/text/$suraNum.txt');
 }

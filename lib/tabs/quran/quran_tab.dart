@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:islamiapp/app_theme.dart';
 import 'package:islamiapp/tabs/quran/quran_service.dart';
+import 'package:islamiapp/tabs/quran/sura.dart';
+import 'package:islamiapp/tabs/quran/sura_details_screen.dart';
 import 'sura_items.dart';
 class QuranTab extends StatelessWidget {
 
@@ -17,7 +19,14 @@ class QuranTab extends StatelessWidget {
         Expanded(
           child: ListView.separated(
            padding:EdgeInsets.symmetric(horizontal: 20) , 
-            itemBuilder: (_, index) => SuraItems(QuranService.suras[index]),
+            itemBuilder: (_, index) {
+              Sura sura =QuranService.suras[index];
+             return InkWell(
+              onTap: (){
+                Navigator.of(context).pushNamed(SuraDetailsScreen.routeName, arguments: sura );
+              },
+              child: SuraItems(sura));
+            },
             itemCount: QuranService.suras.length,
             separatorBuilder:(_,_)=>
             Divider(thickness: 1,color: AppTheme.white,
