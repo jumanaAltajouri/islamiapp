@@ -1,3 +1,5 @@
+import 'dart:ffi';
+
 import 'package:flutter/services.dart';
 import 'package:islamiapp/tabs/quran/sura.dart';
 
@@ -351,7 +353,7 @@ class QuranService {
     6,
   ];
   
-static List<Sura> suras =List.generate(114,(index)=>getSurafromIndex(index));
+static List<Sura> suraSearchResult =List.generate(114,(index)=>getSurafromIndex(index));
 
 static Sura getSurafromIndex(int index) => Sura(
   arbicNames: arabicSuraNames[index], 
@@ -359,6 +361,17 @@ ayatNumber: ayatNumber[index],
  englishNames: englishSuraNames[index],
   num: index +1,
   );
+  
+  static void suraSerach(String query){
+    suraSearchResult.clear();
+    for(int i =0 ; i<114; i++){
+      if(arabicSuraNames[i].contains(query)||
+       englishSuraNames[i].toLowerCase().contains(query.toLowerCase())){
+        Sura sura = getSurafromIndex(i);
+        suraSearchResult.add(sura);
+       }
+    }
+  }
  static Future<String> loadSurafile(int suraNum)=>
 rootBundle.loadString('assets/text/$suraNum.txt');
 }

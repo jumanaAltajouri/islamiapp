@@ -29,6 +29,25 @@ bottomNavigationBarTheme: BottomNavigationBarThemeData(
   showUnselectedLabels: false,
   selectedItemColor: white,
 ),
+inputDecorationTheme: InputDecorationTheme(
+  filled: true,
+  fillColor: black.withValues(alpha: 0.7),
+  hintStyle: TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeight.bold,
+    color: white.withValues(alpha: 0.6),
+  ),
+  enabledBorder: OutlineInputBorder(
+    borderSide: BorderSide(
+      width: 1, color: primary),
+      borderRadius: BorderRadius.circular(10)
+  ),
+  focusedBorder:  OutlineInputBorder(
+    borderSide: BorderSide(
+      width: 1, color: primary),
+      borderRadius: BorderRadius.circular(10),
+),
+),
 textTheme: TextTheme(
   headlineSmall: TextStyle(
     fontSize: 24,
