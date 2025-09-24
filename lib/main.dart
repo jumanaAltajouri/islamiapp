@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:islamiapp/app_theme.dart';
+import 'package:islamiapp/tabs/quran/quran_service.dart';
 import 'package:islamiapp/tabs/quran/sura_details_screen.dart';
 import 'homeSceen.dart';
 
-void main() {
+  Future <void> main()async {
+    WidgetsFlutterBinding.ensureInitialized();
+  await QuranService.getMostRecentlySura();
   runApp( IslamiAPP());
 }
 class IslamiAPP extends StatelessWidget {

@@ -2,6 +2,7 @@ import 'dart:ffi';
 
 import 'package:flutter/services.dart';
 import 'package:islamiapp/tabs/quran/sura.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class QuranService {
   static List<String> arabicSuraNames = [
@@ -353,6 +354,8 @@ class QuranService {
     6,
   ];
   
+
+  static List<Sura>mostResntlySura=[];
 static List<Sura> suraSearchResult =List.generate(114,(index)=>getSurafromIndex(index));
 
 static Sura getSurafromIndex(int index) => Sura(
@@ -361,6 +364,7 @@ ayatNumber: ayatNumber[index],
  englishNames: englishSuraNames[index],
   num: index +1,
   );
+
   
   static void suraSerach(String query){
     suraSearchResult.clear();
@@ -374,4 +378,29 @@ ayatNumber: ayatNumber[index],
   }
  static Future<String> loadSurafile(int suraNum)=>
 rootBundle.loadString('assets/text/$suraNum.txt');
+
+static Future<void>getMostRecentlySura()async {
+ SharedPreferences sharedPref = await SharedPreferences.getInstance();
+List<String>? mostRecentlyIndexs = sharedPref.getStringList('mostRecentlyIndexs');
+if(mostRecentlyIndexs== null )return;
+ mostResntlySura =mostRecentlyIndexs.map((indexString){
+  int index =int.parse(indexString);
+  Sura sura =getSurafromIndex(index);
+  return sura ;
+}).toList();
+}
+
+static Future<void>  addsuraToMosttesently(Sura sura)async {
+    bool alreadyExist=mostResntlySura.any(
+      (mostResntlySura)=>mostResntlySura.num==sura.num
+    );
+    if (!alreadyExist) {
+      mostResntlySura.add(sura);
+    }
+    List<String> mostRecentlyIndexs = mostResntlySura
+        .map((sura) => (sura.num - 1).toString())
+        .toList();
+         SharedPreferences sharedPref = await SharedPreferences.getInstance();
+        sharedPref.setStringList('mostRecentlyIndexs', mostRecentlyIndexs);
+  }
 }
