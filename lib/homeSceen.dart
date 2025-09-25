@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:islamiapp/item_selected.dart';
 import 'package:islamiapp/item_unselcted.dart';
 import 'package:islamiapp/tabs/ahdeth_tab.dart';
-import 'package:islamiapp/tabs/quran_tab.dart';
+import 'package:islamiapp/tabs/quran/quran_tab.dart';
 import 'package:islamiapp/tabs/radio_tab.dart';
 import 'package:islamiapp/tabs/sebha_tab.dart';
 import 'package:islamiapp/tabs/time_tab.dart';
@@ -50,7 +50,7 @@ List<Widget> tabs = [
             Image.asset('assets/images/header.png',
              height: MediaQuery.sizeOf(context).height*0.15,
              fit: BoxFit.fitWidth,
-            ),tabs[currentIndex]],
+            ),Expanded(child: tabs[currentIndex])],
         ),
       ),
     bottomNavigationBar: BottomNavigationBar(
