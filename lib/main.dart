@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:islamiapp/app_theme.dart';
+import 'package:islamiapp/tabs/aheths/hadeth_details_screen.dart';
 import 'package:islamiapp/tabs/quran/quran_service.dart';
 import 'package:islamiapp/tabs/quran/sura_details_screen.dart';
 import 'homeSceen.dart';
@@ -18,7 +19,8 @@ class IslamiAPP extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       routes:{
         homescreen.routeName:(_)=>homescreen(),
-         SuraDetailsScreen.routeName:(_)=>SuraDetailsScreen()
+         SuraDetailsScreen.routeName:(_)=>SuraDetailsScreen(),
+         hadethDetailsScreen.routeName:(_)=>hadethDetailsScreen(),
       } ,
      theme: AppTheme.lightTheme,
      darkTheme: AppTheme.darkTheme,
