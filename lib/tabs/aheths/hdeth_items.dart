@@ -106,7 +106,7 @@ class _HdethItemsState extends State<HdethItems> {
 
   Future<void> loadahdeth() async {
     String ahdethFileContent = await rootBundle.loadString(
-      'assets/text/h${widget.index + 1}/txt',
+      'assets/text/h${widget.index + 1}.txt',
     );
 
     List<String> ahdethLines = ahdethFileContent.split('\n');

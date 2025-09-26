@@ -4,7 +4,7 @@ import 'package:islamiapp/item_unselcted.dart';
 import 'package:islamiapp/tabs/aheths/ahdeth_tab.dart';
 import 'package:islamiapp/tabs/quran/quran_tab.dart';
 import 'package:islamiapp/tabs/radio_tab.dart';
-import 'package:islamiapp/tabs/sebha_tab.dart';
+import 'package:islamiapp/tabs/sebha/sebha_tab.dart';
 import 'package:islamiapp/tabs/time_tab.dart';
 
 class homescreen extends StatefulWidget {

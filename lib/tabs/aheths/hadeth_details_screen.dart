@@ -4,7 +4,7 @@ import 'package:islamiapp/tabs/aheths/ahdeth.dart';
 
 
 class hadethDetailsScreen extends StatelessWidget {
-static const String routeName='/sura deatlis ';
+static const String routeName='/hdeth deatlis ';
 
   @override
   Widget build(BuildContext context) {
